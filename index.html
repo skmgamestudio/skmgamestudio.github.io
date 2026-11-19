@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SKM Game Studio</title>
+<meta name="description" content="SKM Game Studio is an independent game studio in India. Its first game is Crownwise, a daily crown puzzle for Android phones, on Google Play from 1 January 2027.">
+<meta name="theme-color" content="#0D1220">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://skmgamestudio.github.io/">
+<link rel="icon" href="assets/img/icon-studio-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-studio-192.png">
+<link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKM Game Studio">
+<meta property="og:title" content="SKM Game Studio">
+<meta property="og:description" content="SKM Game Studio is an independent game studio in India. Its first game is Crownwise, a daily crown puzzle for Android phones, on Google Play from 1 January 2027.">
+<meta property="og:url" content="https://skmgamestudio.github.io/">
+<meta property="og:image" content="https://skmgamestudio.github.io/assets/img/og-studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SKM Game Studio","url":"https://skmgamestudio.github.io/","email":"skmgamestudio@gmail.com","logo":"https://skmgamestudio.github.io/assets/img/icon-studio-192.png","description":"An independent game studio in India."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Crownwise","url":"https://skmgamestudio.github.io/#crownwise","gamePlatform":"Android","applicationCategory":"Game","genre":"Puzzle","operatingSystem":"Android","inLanguage":"en-GB","description":"A new crown puzzle every day, the same for everyone. Keep your streak going.","publisher":{"@type":"Organization","name":"SKM Game Studio"}}</script>
+<style>@font-face{font-family:"Bodoni Moda";src:url(assets/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(assets/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@property --rx{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --ry{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --gx{syntax:"<number>";inherits:true;initial-value:0}
+:root{color-scheme:light dark;
+  --night:#0D1220;--night-2:#151B30;--on-night:#F4F5FB;--on-night-2:#B4BAD3;--on-night-3:#848BAA;
+  --ground:#EEF1F6;--sheet:#FFFFFF;--ink:#1B2140;--ink-2:#454C6B;--ink-3:#6B7291;--line:#DCE0EA;--soft:#F4F6FA;
+  --gold:#94670A;--gold-2:#D29C2C;--gold-3:#F2B544;--gold-soft:rgba(210,156,44,.14);
+  /* the game's board, as in the light theme */
+  --wall:#1B2140;--grid:rgba(27,33,64,.17);--crown:#1B2140;--xm:rgba(27,33,64,.62);--xa:rgba(27,33,64,.27);
+  --garnet:#B3262E;--garnet-soft:rgba(179,38,46,.13);--shine:rgba(255,246,214,.9);--spark:#F0B437;
+  --c0:#C7B2F0;--c1:#F9BE88;--c2:#96C6F2;--c3:#A5DDB0;--c4:#F2DE7E;--c5:#F3A3BF;--c6:#D6C29C;--c7:#84D6CC;--c8:#BCC3D4;--c9:#F08A78;
+  --display:"Bodoni Moda","Bodoni 72",Didot,"Times New Roman",serif;
+  --text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bar:60px;--gut:clamp(20px,5.2vw,48px);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.28,1.4,.42,1)}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#0A0E1A;--sheet:#121831;--ink:#EEF0FA;--ink-2:#BBC1DA;--ink-3:#8C92B0;--line:#262C4D;--soft:#181F3B;
+  --gold:#EBC06A;--gold-2:#E3B04B;--gold-soft:rgba(227,176,75,.15);
+  --wall:#05070F;--grid:rgba(0,0,0,.36);--crown:#F7F3E8;--xm:rgba(247,243,232,.74);--xa:rgba(247,243,232,.34);
+  --garnet:#FF6B6B;--garnet-soft:rgba(255,107,107,.16);--shine:rgba(255,226,150,.34);--spark:#F5C451;
+  --c0:#5E4B8C;--c1:#8C5B36;--c2:#2F5F8C;--c3:#3B7050;--c4:#7D6D26;--c5:#8A4262;--c6:#6F6147;--c7:#2B6F69;--c8:#4C5673;--c9:#8F3F36}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 20px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.7 var(--text);font-feature-settings:"kern","liga" 1;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:rgba(242,181,68,.35)}
+:focus-visible{outline:2.5px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold-3);color:#1B2140;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* the night: the app's own colour, its royal lattice in gold, and a fine grain like printed card */
+.night{position:relative;isolation:isolate;color:var(--on-night);background-color:var(--night);background-image:
+  radial-gradient(70% 90% at 82% 34%,rgba(242,181,68,.12),transparent 62%),
+  radial-gradient(60% 70% at 8% 100%,rgba(70,96,200,.16),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M0 28 28 0 56 28 28 56Z' fill='none' stroke='%23E8B85A' stroke-opacity='.075'/%3E%3Cpath d='M22.6 31 21.6 25.6 24.9 27.7 28 23.2 31.1 27.7 34.4 25.6 33.4 31Z' fill='%23E8B85A' fill-opacity='.09'/%3E%3C/svg%3E");
+  background-size:auto,auto,56px 56px}
+.night::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* a light that follows the pointer and lights up the lattice under it (computers only) */
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M0 28 28 0 56 28 28 56Z' fill='none' stroke='%23F2C25E' stroke-opacity='.42'/%3E%3Cpath d='M22.6 31 21.6 25.6 24.9 27.7 28 23.2 31.1 27.7 34.4 25.6 33.4 31Z' fill='%23F2C25E' fill-opacity='.5'/%3E%3C/svg%3E");
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#000,rgba(0,0,0,.35) 40%,transparent 72%);
+          mask-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#000,rgba(0,0,0,.35) 40%,transparent 72%)}
+.spot.on{opacity:1}
+
+/* the bar: the app's night colour in both themes, as the phone's own top bar */
+.bar{position:sticky;top:0;z-index:60;background:rgba(13,18,32,.9);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.06);view-transition-name:bar}
+.bar .wrap{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar .home{position:relative;display:block;padding:8px 0;margin:-8px 0;border-radius:8px}
+.bar .mark{height:19px;width:auto}
+.bar nav{display:flex;align-items:center;gap:4px}
+.bar nav a{color:var(--on-night-2);text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.005em;padding:8px 12px;border-radius:999px;transition:color .2s,background-color .2s}
+.bar nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.bar nav a[aria-current="page"]{color:#fff}
+.progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#B98A1E,#F2B544 55%,#FFE7A8);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+@supports (animation-timeline:scroll()){.progress{animation:prog linear both;animation-timeline:scroll(root)}}
+@keyframes prog{to{transform:scaleX(1)}}
+
+/* gold light running through the SKM STUDIO mark */
+.shim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(104deg,transparent 38%,rgba(255,236,178,.0) 41%,#FFE7A8 47%,#F2B544 51%,rgba(242,181,68,0) 58%) no-repeat;
+  background-size:260% 100%;background-position:170% 0;-webkit-mask:var(--logo) center/100% 100% no-repeat;mask:var(--logo) center/100% 100% no-repeat;opacity:0}
+.shim.go{animation:shim 1.5s cubic-bezier(.45,.05,.25,1) both}
+@keyframes shim{0%{background-position:170% 0;opacity:1}100%{background-position:-70% 0;opacity:1}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:14px;border:0;font:700 16px/1 var(--text);
+  letter-spacing:.005em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease),box-shadow .25s,background-color .25s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.gold{background:linear-gradient(180deg,#FFEAA6 0%,#F2C14E 46%,#D39A2B 100%);color:#3B2705;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 24px -12px rgba(242,193,78,.75)}
+.btn.gold:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 16px 30px -12px rgba(242,193,78,.9)}
+.btn.ink{background:var(--ink);color:var(--sheet);box-shadow:0 12px 24px -14px rgba(13,18,32,.6)}
+.btn.line{background:transparent;color:var(--on-night);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.btn.line:hover{background:rgba(255,255,255,.06)}
+.tlink{font-weight:650;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;
+  text-decoration-color:color-mix(in srgb,var(--gold-2) 65%,transparent);transition:color .2s,text-decoration-color .2s}
+.tlink:hover{color:var(--gold);text-decoration-color:var(--gold-2)}
+
+/* the footer */
+.foot{color:var(--on-night-2);font-size:15px;line-height:1.6}
+.foot .wrap{padding-block:56px calc(40px + env(safe-area-inset-bottom));display:grid;gap:28px;grid-template-columns:1fr auto;align-items:start}
+.foot .mark{height:22px;width:auto;margin-bottom:14px}
+.foot p{margin:0}
+.foot nav{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.foot nav a{color:var(--on-night);text-decoration:none;font-weight:600}
+.foot nav a:hover{color:var(--gold-3)}
+.foot .small{grid-column:1/-1;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--on-night-3);font-size:14px}
+@media (max-width:640px){.foot .wrap{grid-template-columns:1fr}.foot nav{align-items:flex-start}}
+
+/* the paper the words are on, rising over the night */
+.sheet{background:var(--sheet);border-radius:28px 28px 0 0;margin-top:-34px;position:relative;z-index:1;
+  box-shadow:0 -1px 0 rgba(255,255,255,.04),0 -24px 48px -28px rgba(0,0,0,.6)}
+
+/* a phone, as the game is played on: thin bezels, a punch-hole camera, side buttons */
+.device{position:relative;aspect-ratio:393/864;border-radius:15.6%/7.1%;padding:2.6%;transform-style:preserve-3d;
+  background:linear-gradient(152deg,#5A628A 0%,#22283F 14%,#0B0E1A 52%,#1C2238 84%,#3A4266 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 3px #07080F}
+.device .scr{position:relative;width:100%;height:100%;border-radius:13.2%/6%;overflow:hidden;background:#0D1124;transform:translateZ(.5px)}
+.device .scr img,.device .scr picture{display:block;width:100%;height:100%;object-fit:cover}
+.device .cam{position:absolute;z-index:2;top:3.25%;left:50%;width:3.6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#2A3150,#05070F 62%);
+  transform:translateX(-50%) translateZ(1px);box-shadow:0 0 0 1.5px rgba(255,255,255,.05)}
+.device .btns{position:absolute;right:-1.3%;top:19%;width:1.5%;height:20%;transform:translateZ(-3px)}
+.device .btns::before,.device .btns::after{content:"";position:absolute;left:0;width:100%;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#0F1222,#454E75 70%,#252B45)}
+.device .btns::before{top:0;height:38%}.device .btns::after{top:52%;height:48%}
+.device .edge{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(152deg,#3A4266,#151A2C 40%,#0A0C16);transform:translateZ(calc(var(--k) * -1.15px))}
+.device .glare{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:.85;
+  background:linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.13) 44%,rgba(255,255,255,.035) 52%,rgba(255,255,255,0) 64%) no-repeat;
+  background-size:240% 100%;background-position:calc(50% + var(--gx,0) * 1%) 0}
+
+/* moving from page to page */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-old(root){animation:vtOut .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s var(--ease) .05s both}
+::view-transition-group(cw-icon){animation-duration:.6s;animation-timing-function:var(--ease)}
+::view-transition-group(bar){animation-duration:0s}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(16px)}}
+@media print{.bar,.foot,.skip{display:none!important}body{background:#fff!important}}
+.si .cwi-still{display:none}
+.si.still .cwi-still{display:block}
+.si.still .cwi-anim{display:none}
+.si:not(.go) .cwi-top,.si:not(.go) .cwi-bot,.si:not(.go) .cwi-word,.si:not(.go) .cwi-glintg,.si:not(.go) .cwi-front,.si:not(.go) .cwi-wfront{opacity:0}
+.si:not(.go) .cwi-travel{transform:translate(193.38px,-80px) scale(2.6);transform-origin:0 0;transform-box:view-box}
+.cwi-gold{fill:#F2B544}
+.cwi-white{fill:#FFFFFF}
+.cwi-c-top{clip-path:url(#cwi-top)}
+.cwi-c-bot{clip-path:url(#cwi-bot)}
+.cwi-c-gap{clip-path:url(#cwi-gap)}
+.cwi-c-s{clip-path:url(#cwi-s)}
+.cwi-c-wipe{clip-path:url(#cwi-wipe)}
+.cwi-c-show{clip-path:url(#cwi-show)}
+.cwi-c-write{clip-path:url(#cwi-write)}
+.cwi-c-letters{clip-path:url(#cwi-letters)}
+.si.go .cwi-travel{transform-box:view-box;transform-origin:0 0;animation:cwiTravel 0.56s cubic-bezier(.66,0,.2,1) 1.16s both}
+@keyframes cwiTravel{from{transform:translate(193.38px,-80px) scale(2.6)}to{transform:translate(0px,0px) scale(1)}}
+.si.go .cwi-top{animation:cwiTop 0.58s cubic-bezier(.16,1,.3,1) 0.1s both}
+.si.go .cwi-bot{animation:cwiBot 0.58s cubic-bezier(.16,1,.3,1) 0.1s both}
+@keyframes cwiTop{0%{transform:translate(58px,-58px);opacity:0}40%{opacity:1}84%{transform:translate(-1px,1px)}100%{transform:translate(0px,0px);opacity:1}}
+@keyframes cwiBot{0%{transform:translate(-58px,58px);opacity:0}40%{opacity:1}84%{transform:translate(1px,-1px)}100%{transform:translate(0px,0px);opacity:1}}
+.si.go .cwi-glint{fill:none;stroke:#FFE7A8;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:cwiGrow 0.15s cubic-bezier(.2,.7,.3,1) 0.5s both}
+@keyframes cwiGrow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.si.go .cwi-glintg{opacity:0;animation:cwiGlint 0.3s linear 0.5s both}
+@keyframes cwiGlint{0%{opacity:0}10%{opacity:1}55%{opacity:1}100%{opacity:0}}
+.si.go .cwi-wipe{animation:cwiWipe 0.42s cubic-bezier(.5,0,.2,1) 0.7s both}
+@keyframes cwiWipe{from{transform:translate(0px,0px)}to{transform:translate(-52.67px,-52.67px)}}
+.si.go .cwi-front{fill:#FFE7A8;opacity:0;animation:cwiWipe 0.42s cubic-bezier(.5,0,.2,1) 0.7s both,cwiFront 0.42s linear 0.7s both}
+@keyframes cwiFront{0%{opacity:0}12%{opacity:1}82%{opacity:1}100%{opacity:0}}
+.si.go .cwi-word{opacity:0;animation:cwiWord 0.95s cubic-bezier(.16,1,.3,1) 1.62s both}
+@keyframes cwiWord{0%{opacity:0;transform:translate(-34px,0px)}10%{opacity:1}100%{opacity:1;transform:translate(0px,0px)}}
+.si.go .cwi-write{animation:cwiWrite 0.78s cubic-bezier(.3,0,.18,1) 1.62s both}
+@keyframes cwiWrite{from{transform:translate(0px,0px)}to{transform:translate(591.7px,0px)}}
+.si.go .cwi-wfront{fill:#F2B544;opacity:0;animation:cwiWrite 0.78s cubic-bezier(.3,0,.18,1) 1.62s both,cwiWFront 0.78s linear 1.62s both}
+@keyframes cwiWFront{0%{opacity:0}10%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.si.go .cwi-later{opacity:0;visibility:hidden;animation:cwiLater 0.4s ease-out 3.0s both}
+@keyframes cwiLater{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+.cwi-ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- the studio */
+.studio{text-align:center;overflow:hidden}
+.dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.studio .wrap{display:grid;justify-items:center;padding-block:clamp(96px,17vw,176px) calc(clamp(70px,12vw,136px) + 34px)}
+.si{position:relative;display:block;width:min(76vw,500px);--logo:none}
+.si svg{width:100%;height:auto;overflow:visible}
+.si .cwi-still{display:none}
+html:not(.js) .si .cwi-anim{display:none}
+html:not(.js) .si .cwi-still,.si.still .cwi-still{display:block}
+.si.still .cwi-anim{display:none}
+.studio h1{margin:clamp(30px,5.4vw,44px) 0 0;font:500 clamp(16.5px,3.7vw,20px)/1.5 var(--text);color:var(--on-night-2);letter-spacing:.01em}
+.anim .studio h1{animation:rise .9s var(--ease) 2.05s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js:not(.past) .bar.hb .home{opacity:0;pointer-events:none}
+.bar.hb .home{transition:opacity .35s ease}
+@media (max-width:419px){.bar nav a.wide{display:none}}
+.bar .home .shim{--logo:none}
+
+/* ---------- Crownwise */
+.intro{overflow-x:clip}
+.intro .wrap{display:grid;gap:clamp(40px,8vw,72px);padding-block:clamp(48px,8vw,104px) clamp(56px,8vw,96px);align-items:center}
+@media (min-width:960px){.intro .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px)}}
+.title-lockup{display:flex;align-items:center;gap:clamp(12px,3.4vw,16px);margin:0 0 clamp(20px,3.4vw,28px)}
+.title-lockup img{width:clamp(48px,14vw,72px);height:auto;border-radius:22%;box-shadow:0 0 0 1px rgba(27,33,64,.08),0 16px 28px -16px rgba(27,33,64,.65)}
+.intro h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(38px,12.2vw,76px);line-height:1;letter-spacing:-.022em;color:var(--ink);
+  font-variant-ligatures:no-common-ligatures}
+.intro .lead{margin:0 0 .7em;font-size:clamp(20px,4vw,25px);line-height:1.45;font-weight:450;color:var(--ink);max-width:23em;text-wrap:pretty;letter-spacing:-.004em}
+.intro-copy>p:not(.lead){margin:0;color:var(--ink-2);max-width:30em;text-wrap:pretty}
+
+/* the launch, counting down on the visitor's own clock */
+.launch{position:relative;margin:clamp(24px,4vw,34px) 0 clamp(24px,4vw,32px);padding:clamp(18px,3.4vw,24px) clamp(18px,3.6vw,26px) clamp(16px,3vw,22px);border-radius:24px;max-width:470px;
+  color:var(--on-night);box-shadow:0 0 0 1px rgba(242,181,68,.16),0 24px 46px -26px rgba(13,18,32,.75)}
+.launch .lh{display:flex;align-items:center;gap:14px}
+.launch .lh svg{width:36px;height:36px;flex:none;filter:drop-shadow(0 4px 8px rgba(242,181,68,.3))}
+.launch .lh p{margin:0}
+.launch .lh b{display:block;font-size:17px;line-height:1.3;color:#fff;font-weight:700}
+.launch .lh span{display:block;font-size:14.5px;line-height:1.4;color:var(--on-night-2)}
+.count{display:none;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09)}
+.js .count{display:grid}
+.count .u{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.count .u+.u::before{content:"";position:absolute;left:0;top:10%;height:62%;width:1px;background:rgba(255,255,255,.08)}
+.count .n{display:flex;height:1.08em;overflow:hidden;font-family:var(--display);font-weight:560;font-optical-sizing:none;font-variation-settings:"opsz" 11;font-size:clamp(34px,7.4vw,46px);line-height:1.08;
+  font-variant-numeric:lining-nums tabular-nums;font-variant-ligatures:no-common-ligatures}
+.count .dg{position:relative;display:block;width:.62em;text-align:center;height:1.08em}
+.count .dg i{position:absolute;inset:0;font-style:normal;display:block;
+  background:linear-gradient(180deg,#FFF3CC 8%,#F4C95A 52%,#C98F22 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anim .count .dg i.in{animation:dgIn .5s var(--ease) both}
+.anim .count .dg i.out{animation:dgOut .5s var(--ease) both}
+@keyframes dgIn{from{transform:translateY(62%);opacity:0;filter:blur(1.5px)}to{transform:none;opacity:1;filter:none}}
+@keyframes dgOut{to{transform:translateY(-62%);opacity:0;filter:blur(1.5px)}}
+.count .l{font-size:12.5px;color:var(--on-night-3);letter-spacing:.02em}
+.launch.live .count{display:none}
+.launch .out{display:none;margin-top:16px}
+.launch.live .out{display:block}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.acts .btn svg{width:22px;height:22px}
+
+/* two phones in 3D, turning to the pointer on a computer and with the page on a phone */
+.phones{position:relative;width:min(100%,540px);justify-self:center;aspect-ratio:1/1.1;perspective:1700px;perspective-origin:50% 40%;margin-bottom:clamp(8px,3vw,28px)}
+.ph{position:absolute;top:2%;width:50%;aspect-ratio:393/864;transform-style:preserve-3d;
+  transform:translate3d(var(--px,0),var(--py,0),0) rotateX(calc(var(--bx) + var(--rx))) rotateY(calc(var(--by) + var(--ry))) rotateZ(var(--bz))}
+.ph.back{left:8%;top:8%;--bx:6deg;--by:24deg;--bz:-5deg}
+.ph.front{right:6%;--bx:4deg;--by:-14deg;--bz:3deg;z-index:1}
+/* drawn at twice the size and shrunk inside the 3D turn, so the screens stay as sharp as the real phone's */
+.ph .device{position:absolute;left:0;top:0;width:200%;transform:scale(.5);transform-origin:0 0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),inset 0 0 0 6px #07080F}
+.ph .floor{position:absolute;left:4%;right:4%;bottom:-7%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(13,18,32,.42),rgba(13,18,32,.16) 55%,transparent);
+  transform:translateZ(-40px) rotateX(70deg);filter:blur(5px);pointer-events:none}
+.ph.back .scr::after{content:"";position:absolute;inset:0;background:rgba(13,18,32,.07);pointer-events:none}
+.anim .phones .ph{transition:transform 1.25s var(--ease),opacity .9s ease}
+.anim .phones.ready .ph{transition:none}
+.anim .phones:not(.in) .ph.back{--px:14%;--py:10%;opacity:0}
+.anim .phones:not(.in) .ph.front{--px:-10%;--py:14%;opacity:0}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){.phones.in{animation:turn linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}}
+@keyframes turn{from{--ry:-9deg;--rx:4deg;--gx:-20}to{--ry:9deg;--rx:-4deg;--gx:20}}
+
+/* ---------- play a puzzle */
+.play .wrap{padding-block:0 clamp(56px,8vw,104px)}
+.panel{border-radius:clamp(26px,4vw,36px);overflow:hidden;padding:clamp(24px,5.4vw,64px) clamp(18px,5.4vw,64px) clamp(22px,5vw,60px);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,4vw,40px);align-items:center;box-shadow:0 40px 80px -48px rgba(13,18,32,.8)}
+@media (min-width:960px){.panel{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);column-gap:clamp(40px,5vw,80px)}}
+.pcopy h2{margin:0 0 .45em;font-family:var(--display);font-weight:600;font-size:clamp(36px,7vw,56px);line-height:1.02;letter-spacing:-.016em;color:#fff;
+  font-variant-ligatures:no-common-ligatures;text-wrap:balance}
+.pcopy p{margin:0 0 1em;color:var(--on-night-2);max-width:27em;text-wrap:pretty}
+.pcopy .how{color:var(--on-night);font-weight:600;margin-bottom:0;line-height:2}
+.pcopy .how .k{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 1px 0 3px;border-radius:8px;background:var(--c1);box-shadow:inset 0 0 0 2px var(--wall),0 0 0 1px rgba(255,255,255,.06);vertical-align:middle;position:relative;top:-2px}
+.pcopy .how .k svg{width:20px;height:20px}
+.pcopy .how .k.x svg{fill:none;stroke:var(--xm);stroke-width:2.6;stroke-linecap:round}
+.pcopy .how .k.c{background:var(--c2);color:var(--crown)}
+.pcopy .how .k.c svg{--cf:var(--crown)}
+.pcopy .t-click{display:none}
+.pcopy .nw{white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.pcopy .t-tap{display:none}.pcopy .t-click{display:inline}}
+.pcopy .drag{margin-top:.7em;font-size:15px;color:var(--on-night-3)}
+
+.pz{position:relative;width:100%;max-width:min(520px,max(300px,100svh - 150px));justify-self:center;display:grid;gap:14px}
+.pz-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.sizes{display:flex;gap:6px;padding:4px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.sizes button{position:relative;display:grid;justify-items:center;gap:1px;min-width:clamp(46px,14vw,62px);padding:7px clamp(6px,2.2vw,10px) 6px;border:0;border-radius:12px;background:transparent;color:var(--on-night-2);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s}
+.sizes button b{font-size:15.5px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.sizes button small{font-size:11.5px;line-height:1.2;color:var(--on-night-3);font-weight:600;letter-spacing:.01em}
+.sizes button:hover{color:#fff}
+.sizes button[aria-pressed="true"]{background:rgba(242,181,68,.14);color:#FFE7A8;box-shadow:inset 0 0 0 1.5px rgba(242,181,68,.55)}
+.sizes button[aria-pressed="true"] small{color:#E9C77A}
+.sizes button .ok{position:absolute;top:-5px;right:-4px;width:17px;height:17px;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.sizes button.won .ok{display:block}
+.clock{display:grid;justify-items:end;gap:3px}
+.clock .pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;
+  font:700 15.5px/1 var(--text);font-variant-numeric:tabular-nums;transition:background-color .4s,color .4s}
+.clock .pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.clock small{font-size:12.5px;color:var(--on-night-3);font-weight:600}
+.pz.won .clock .pill{background:rgba(242,181,68,.18);color:#FFE7A8}
+/* the smallest phones: the size buttons and the clock stay side by side */
+@media (max-width:360px){.pz-head{flex-wrap:nowrap;gap:8px}.sizes{gap:4px;padding:3px}.sizes button{min-width:44px;padding:6px 5px 5px}
+  .clock .pill{gap:5px;padding:0 10px 0 8px}}
+.pz-stage{position:relative;aspect-ratio:1}
+.pz-stage::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,181,68,.2),rgba(242,181,68,.06) 55%,transparent);
+  pointer-events:none;transition:opacity 1s ease;opacity:.6}
+.pz.won .pz-stage::before{opacity:1}
+.pz-board{position:relative;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.5)) drop-shadow(0 2px 0 rgba(0,0,0,.25));border-radius:12px}
+.pz-board:focus-visible{outline:none}
+.pz-board:focus-visible .frame{stroke:var(--gold-3)}
+.pz-board .f0{fill:var(--c0)}.pz-board .f1{fill:var(--c1)}.pz-board .f2{fill:var(--c2)}.pz-board .f3{fill:var(--c3)}.pz-board .f4{fill:var(--c4)}
+.pz-board .f5{fill:var(--c5)}.pz-board .f6{fill:var(--c6)}.pz-board .f7{fill:var(--c7)}.pz-board .f8{fill:var(--c8)}.pz-board .f9{fill:var(--c9)}
+.pz-board .gridline{fill:none;stroke:var(--grid);stroke-width:1.6}
+.pz-board .wall{fill:none;stroke:var(--wall);stroke-width:5.5;stroke-linecap:square}
+.pz-board .frame{fill:none;stroke:var(--wall);stroke-width:8;transition:stroke .2s}
+.pz-board .hatch-bg{fill:var(--garnet-soft)}.pz-board .hatch-line{stroke:var(--garnet);stroke-width:4;opacity:.45}
+.pz-board .mk-crown{color:var(--crown);transform-box:fill-box;transform-origin:center}
+.pz-board .mk-crown.bad{color:var(--garnet);--cf:var(--garnet)}
+.pz-board .mk-crown.gold{--cf:url(#mg2)}
+.pz-board .mk-x{fill:none;stroke:var(--xm);stroke-width:6.5;stroke-linecap:round}
+.pz-board .mk-x.auto{stroke:var(--xa);stroke-width:5.5}
+.pz-board .cursor{fill:none;stroke:var(--gold-3);stroke-width:5;stroke-dasharray:14 9}
+.anim .pz-board .cell-in{transform-box:fill-box;transform-origin:center;animation:cellIn .36s cubic-bezier(.2,.8,.25,1.15) both}
+@keyframes cellIn{from{opacity:0;transform:scale(.5)}}
+.anim .pz-board.intro .gridline,.anim .pz-board.intro .wall,.anim .pz-board.intro .marks{animation:fadeIn .3s ease-out both;animation-delay:var(--wd,.2s)}
+@keyframes fadeIn{from{opacity:0}}
+.anim .pz-board .pop{animation:crownIn .3s cubic-bezier(.2,.9,.3,1.4)}
+.anim .pz-board .pop.shake{animation:crownIn .26s cubic-bezier(.2,.9,.3,1.4),shake .38s .24s both}
+.anim .pz-board .shake{animation:shake .38s both}
+.anim .pz-board .mk-crown.go{animation:winpop .5s cubic-bezier(.2,.9,.3,1.35) both}
+@keyframes crownIn{0%{transform:scale(.3) rotate(-14deg);opacity:.2}60%{transform:scale(1.14) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes winpop{0%{transform:scale(1)}42%{transform:scale(1.3) rotate(-4deg)}100%{transform:scale(1)}}
+@keyframes shake{15%,55%,85%{transform:translateX(-6px)}35%,70%{transform:translateX(6px)}100%{transform:none}}
+.anim .pz-board .mk-x.draw path{stroke-dasharray:100;animation:xDraw .12s ease-out both}
+.anim .pz-board .mk-x.draw path+path{animation-delay:.07s}
+@keyframes xDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.anim .pz-board .xin{transform-box:fill-box;transform-origin:center;animation:xIn .22s ease-out both}
+@keyframes xIn{from{opacity:0;transform:scale(.4)}}
+.pz-board .press{fill:var(--crown);opacity:0;animation:press .3s ease-out both}
+@keyframes press{from{opacity:.1}}
+.pz-board .shine{fill:var(--shine);opacity:0;animation:shine .44s ease-out both}
+@keyframes shine{35%{opacity:.75}100%{opacity:0}}
+.pz-board .fx-ring{fill:none;stroke:var(--spark);stroke-width:5;transform-box:fill-box;transform-origin:center;animation:ring .5s ease-out both}
+@keyframes ring{from{transform:scale(.55);opacity:.95}to{transform:scale(1.4);opacity:0}}
+.pz-board .fx-spark{fill:var(--spark);animation:spark .5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes spark{0%{transform:translateY(-22px) scale(.2);opacity:0}22%{opacity:1}100%{transform:translateY(-64px) scale(.9) rotate(90deg);opacity:0}}
+.pz-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.pz-foot{position:relative;min-height:146px;display:grid;align-content:center}
+.pz-status{margin:0 0 12px;text-align:center;font-size:15px;color:var(--on-night-2)}
+.pz-status b{color:#fff;font-weight:700}
+.pz-status .bad{color:#FF8A80;font-weight:650}
+.pz-tools{display:flex;justify-content:center;gap:clamp(6px,3vw,22px)}
+.pz-tools button{display:grid;justify-items:center;gap:5px;min-width:72px;padding:8px 6px 6px;border:0;border-radius:14px;background:transparent;color:var(--on-night-2);
+  font:600 13px/1.1 var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,opacity .2s}
+.pz-tools button:hover{background:rgba(255,255,255,.06);color:#fff}
+.pz-tools button:disabled{opacity:.38;cursor:default;background:transparent}
+.pz-tools svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pz-tools [data-act="sound"] .on{display:none}
+.pz-tools [data-act="sound"].on{color:#FFE7A8}
+.pz-tools [data-act="sound"].on .on{display:block}
+.pz-tools [data-act="sound"].on .off{display:none}
+.pz-done{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;text-align:center;gap:6px;padding-top:8px}
+.pz-done[hidden]{display:none}
+.pz-done h3{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(32px,6.6vw,42px);line-height:1;letter-spacing:-.01em;font-variant-ligatures:no-common-ligatures;
+  background:linear-gradient(180deg,#FFF5CF 0%,#F4C95A 46%,#B98216 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.pz-done p{margin:0 0 8px;color:var(--on-night-2);font-size:15.5px;max-width:30em;text-wrap:balance}
+.pz-done p b{color:#fff;font-variant-numeric:tabular-nums}
+.pz-done .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.anim .pz.won .pz-done:not([hidden]){animation:doneIn .55s var(--ease) both}
+@keyframes doneIn{from{opacity:0;transform:translateY(14px)}}
+.pz.won .pz-status,.pz.won .pz-tools{visibility:hidden}
+.pz noscript p,.pz .nojs{margin:0;text-align:center;color:var(--on-night-2)}
+
+/* ---------- inside Crownwise: the game, chapter by chapter */
+.story{overflow-x:clip}
+.story .wrap{padding-block:clamp(8px,2vw,24px) clamp(72px,10vw,136px)}
+.story-head{margin:0 0 clamp(26px,4vw,40px)}
+.story-head h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(36px,7vw,56px);line-height:1.04;letter-spacing:-.016em;color:var(--ink);
+  font-variant-ligatures:no-common-ligatures;text-wrap:balance}
+.chapters{list-style:none;margin:0;padding:0}
+.ch{position:relative}
+.ch h3{margin:0 0 .4em;font-family:var(--display);font-weight:600;font-size:clamp(26px,4.8vw,40px);line-height:1.08;letter-spacing:-.008em;color:var(--ink);
+  font-variant-ligatures:no-common-ligatures;text-wrap:balance}
+.ch p{margin:0;color:var(--ink-2);max-width:25em;text-wrap:pretty}
+.ch .tint{position:relative;display:grid;place-items:center;border-radius:22px;overflow:hidden;background:var(--tint)}
+.ch .tint::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,rgba(255,255,255,.5),transparent 70%)}
+@media (prefers-color-scheme:dark){.ch .tint::before{background:radial-gradient(80% 60% at 50% 0%,rgba(255,255,255,.12),transparent 70%)}}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:width .35s var(--ease),background-color .35s}
+.dots button:hover{background:var(--ink-3)}
+.dots button[aria-current="true"]{width:24px;background:var(--gold-2)}
+.dots button:focus-visible{outline-offset:4px}
+/* phones and small tablets: the chapters side by side, swiped through like the store's pictures */
+@media (max-width:959px){
+  .story .grid{display:block}
+  .stage{display:none}
+  .chapters{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut) * -1);
+    padding:4px var(--gut) 18px;scroll-padding-inline:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chapters::-webkit-scrollbar{display:none}
+  .ch{flex:0 0 min(80%,330px);scroll-snap-align:start;display:flex;flex-direction:column;gap:16px}
+  .ch .tint{height:clamp(300px,94vw,400px);align-items:end}
+  .ch .tint .device{width:min(58%,190px);margin-bottom:-28%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 3px #07080F,0 24px 40px -18px rgba(13,18,32,.6)}
+  .ch h3{font-size:clamp(25px,6.6vw,30px)}
+  .ch p{font-size:16px}
+}
+/* computers and large tablets: the phone stays in place while the chapters scroll past it */
+@media (min-width:960px){
+  .story .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px)}
+  .chapters{padding-block:6vh 18vh}
+  .ch{min-height:min(76vh,720px);display:flex;flex-direction:column;justify-content:center;transition:opacity .5s ease}
+  .js .ch:not(.on){opacity:.32}
+  .ch .tint{display:none}
+  .ch p{font-size:18px}
+  .stage{position:sticky;top:calc(var(--bar) + 4vh);height:calc(100vh - var(--bar) - 8vh);max-height:820px;display:grid;place-items:center;align-content:center;gap:18px}
+  .stage .halo{position:absolute;inset:6% 4%;border-radius:40px;background:var(--tint,var(--c2));transition:background-color .7s ease;opacity:.9}
+  .stage .halo::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(70% 50% at 50% 0%,rgba(255,255,255,.45),transparent 70%)}
+  .stage .device{position:relative;height:min(68vh,640px);width:auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 3px #07080F,0 40px 70px -30px rgba(13,18,32,.7)}
+  .stage .scr .shot{position:absolute;inset:0;opacity:0;transform:scale(1.035);transition:opacity .55s ease,transform .8s var(--ease)}
+  .stage .scr .shot.on{opacity:1;transform:none}
+  .stage .dots{position:relative}
+  .story .dots.m{display:none}
+}
+@media (min-width:960px) and (prefers-color-scheme:dark){.stage .halo{opacity:.55}.stage .halo::after{background:radial-gradient(70% 50% at 50% 0%,rgba(255,255,255,.14),transparent 70%)}}
+
+@media (prefers-color-scheme:dark){
+  .panel{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 40px 80px -48px rgba(0,0,0,.9)}
+  .launch{box-shadow:inset 0 0 0 1px rgba(242,181,68,.22),0 24px 46px -26px rgba(0,0,0,.8)}
+  .title-lockup img{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 16px 28px -16px rgba(0,0,0,.9)}
+  .ph .floor{background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.25) 55%,transparent)}}</style>
+<script src="assets/js/site.js" defer></script><script src="assets/js/home.js" defer></script><script src="assets/js/puzzle.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gold" x1="0" y1="14" x2="0" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF2BF"/><stop offset=".38" stop-color="#F3C24F"/><stop offset=".74" stop-color="#C68B1D"/><stop offset="1" stop-color="#8D5F0E"/></linearGradient><linearGradient id="mg2" x1="0" y1="14" x2="0" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF2BF"/><stop offset=".38" stop-color="#F3C24F"/><stop offset=".74" stop-color="#C68B1D"/><stop offset="1" stop-color="#8D5F0E"/></linearGradient><linearGradient id="ilGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2BF"/><stop offset=".45" stop-color="#F3C24F"/><stop offset="1" stop-color="#B98216"/></linearGradient><radialGradient id="ilHalo"><stop offset="0" style="stop-color:var(--gold-3);stop-opacity:.34"/><stop offset=".62" style="stop-color:var(--gold-3);stop-opacity:.12"/><stop offset="1" style="stop-color:var(--gold-3);stop-opacity:0"/></radialGradient><symbol id="crown" viewBox="0 0 100 100"><path style="fill:var(--cf,currentColor)" d="M21.5 71 16.8 38.6c-.4-2.9 2.3-4.2 4.4-2.6L34.5 46.3 47.2 27.4c1.4-2.1 4.2-2.1 5.6 0L65.5 46.3 78.8 36c2.1-1.6 4.8-.3 4.4 2.6L78.5 71Z"/><rect style="fill:var(--cf,currentColor)" x="21.5" y="75.5" width="57" height="8.5" rx="3"/><circle style="fill:var(--cf,currentColor)" cx="16" cy="30.5" r="5.2"/><circle style="fill:var(--cf,currentColor)" cx="50" cy="19.5" r="5.8"/><circle style="fill:var(--cf,currentColor)" cx="84" cy="30.5" r="5.2"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="ic-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 6 7.5-6"/></symbol>
+<symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+<symbol id="ic-clear" viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M5.3 14.5A7.5 7.5 0 1 0 6.6 7L4 10"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+<symbol id="ic-sound-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+<symbol id="ic-sound-on" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.4 6.4a8 8 0 0 1 0 11.2"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar hb"><div class="wrap">
+<a class="home" href="" aria-label="SKM Game Studio home"><span class="lg" style="position:relative;display:block;--logo:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 580.85 100'%3E%3Cdefs%3E%3CclipPath id='cwi-gap'%3E%3Cpath d='M-300 -300H381.35L-300 381.35Z'%3E%3C/path%3E%3Cpath d='M400 400H-306.7L400 -306.7Z'%3E%3C/path%3E%3C/clipPath%3E%3C/defs%3E%3Cpath fill='%23fff' clip-path='url(%23cwi-gap)' d='M0 30.28A30.28 30.28 0 0 1 30.28 0L72.23 0A1 1 0 0 1 72.94 1.71L54.52 20.13A1 1 0 0 1 53.81 20.42L30.28 20.42A9.86 9.86 0 0 0 20.42 30.28L20.42 30.63A9.15 9.15 0 0 0 29.58 39.79L45.07 39.79A29.58 29.58 0 0 1 74.65 69.37L74.65 69.72A30.28 30.28 0 0 1 44.37 100L2.41 100A1 1 0 0 1 1.71 98.29L20.13 79.87A1 1 0 0 1 20.84 79.58L44.37 79.58A9.86 9.86 0 0 0 54.23 69.72L54.23 69.37A9.15 9.15 0 0 0 45.07 60.21L29.58 60.21A29.58 29.58 0 0 1 0 30.63Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M86.65 0L107.07 0L107.07 21.12L128.19 0L157.07 0L107.07 50L157.07 100L128.19 100L107.07 78.88L107.07 100L86.65 100Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M169.07 20A20 20 0 0 1 189.07 0L189.49 0L214.07 24.58L238.65 0L239.07 0A20 20 0 0 1 259.07 20L259.07 100L238.65 100L238.65 28.88L214.07 53.46L189.49 28.88L189.49 100L169.07 100Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M303.5 57.52 299.07 60.57Q300.39 63.25 302.55 65.58Q304.71 67.91 307.59 69.31Q310.47 70.71 313.85 70.71Q316.33 70.71 318.62 69.9Q320.9 69.09 322.71 67.59Q324.53 66.08 325.57 63.92Q326.62 61.75 326.62 59.04Q326.62 56.35 325.68 54.38Q324.74 52.42 323.25 51Q321.75 49.58 319.97 48.64Q318.18 47.69 316.49 47.09Q313.14 45.93 311.12 44.77Q309.1 43.61 308.21 42.28Q307.31 40.96 307.31 39.36Q307.31 37.53 308.72 36.09Q310.13 34.65 313.15 34.65Q315.34 34.65 316.91 35.51Q318.48 36.36 319.62 37.72Q320.76 39.07 321.53 40.55L326.31 37.82Q325.33 35.71 323.57 33.78Q321.81 31.85 319.29 30.61Q316.76 29.36 313.35 29.36Q309.89 29.36 307.15 30.71Q304.42 32.05 302.86 34.44Q301.3 36.82 301.3 39.91Q301.3 42.69 302.37 44.61Q303.43 46.54 305.09 47.86Q306.75 49.17 308.58 50.02Q310.41 50.86 311.89 51.39Q314.3 52.24 316.27 53.21Q318.25 54.18 319.42 55.65Q320.59 57.13 320.59 59.59Q320.59 62.16 318.76 63.79Q316.93 65.42 313.93 65.42Q311.61 65.42 309.74 64.43Q307.87 63.44 306.36 61.65Q304.85 59.87 303.5 57.52Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M347.63 35.36H358.05V70H363.83V35.36H374.26V30H347.63Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M397 30V56.86Q397 59.99 398 62.55Q398.99 65.12 400.87 66.94Q402.75 68.77 405.35 69.77Q407.94 70.78 411.08 70.78Q414.22 70.78 416.81 69.77Q419.41 68.77 421.29 66.94Q423.16 65.12 424.16 62.55Q425.16 59.99 425.16 56.86V30H419.38V56.72Q419.38 60.63 417.27 63.02Q415.16 65.42 411.08 65.42Q407 65.42 404.89 63.02Q402.78 60.63 402.78 56.72V30Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M451.86 30V70H457.7V30ZM464.3 70Q470.27 70 474.84 67.5Q479.41 65 481.99 60.51Q484.58 56.03 484.58 50Q484.58 43.97 481.99 39.48Q479.41 35 474.84 32.5Q470.27 30 464.3 30H455.26V35.58H464.23Q467.4 35.58 470.07 36.54Q472.74 37.51 474.67 39.35Q476.6 41.2 477.66 43.88Q478.73 46.56 478.73 50Q478.73 53.44 477.66 56.12Q476.6 58.8 474.67 60.65Q472.74 62.49 470.07 63.46Q467.4 64.42 464.23 64.42H455.26V70Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M509.29 30V70H515.1V30Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M545.92 50Q545.92 45.67 547.79 42.29Q549.65 38.91 552.91 36.95Q556.17 34.99 560.33 34.99Q564.55 34.99 567.78 36.95Q571.01 38.91 572.87 42.29Q574.73 45.67 574.73 50Q574.73 54.32 572.86 57.71Q571 61.09 567.77 63.05Q564.53 65.01 560.33 65.01Q556.17 65.01 552.91 63.05Q549.65 61.09 547.79 57.71Q545.92 54.32 545.92 50ZM539.8 50Q539.8 54.4 541.33 58.19Q542.86 61.99 545.63 64.78Q548.4 67.57 552.15 69.14Q555.91 70.71 560.33 70.71Q564.79 70.71 568.52 69.14Q572.25 67.57 575.02 64.78Q577.79 61.99 579.32 58.19Q580.85 54.4 580.85 50Q580.85 45.55 579.32 41.79Q577.79 38.03 575.01 35.26Q572.23 32.48 568.5 30.92Q564.77 29.36 560.33 29.36Q555.94 29.36 552.19 30.92Q548.43 32.48 545.65 35.26Q542.88 38.03 541.34 41.79Q539.8 45.55 539.8 50Z'%3E%3C/path%3E%3C/svg%3E&quot;)"><svg class="mark" viewBox="0 0 580.85 100" aria-hidden="true" focusable="false"><defs><clipPath id="hd-gap"><path d="M-300 -300H381.35L-300 381.35Z"></path><path d="M400 400H-306.7L400 -306.7Z"></path></clipPath></defs><path fill="#F2B544" clip-path="url(#hd-gap)" d="M0 30.28A30.28 30.28 0 0 1 30.28 0L72.23 0A1 1 0 0 1 72.94 1.71L54.52 20.13A1 1 0 0 1 53.81 20.42L30.28 20.42A9.86 9.86 0 0 0 20.42 30.28L20.42 30.63A9.15 9.15 0 0 0 29.58 39.79L45.07 39.79A29.58 29.58 0 0 1 74.65 69.37L74.65 69.72A30.28 30.28 0 0 1 44.37 100L2.41 100A1 1 0 0 1 1.71 98.29L20.13 79.87A1 1 0 0 1 20.84 79.58L44.37 79.58A9.86 9.86 0 0 0 54.23 69.72L54.23 69.37A9.15 9.15 0 0 0 45.07 60.21L29.58 60.21A29.58 29.58 0 0 1 0 30.63Z"></path><path fill="#FFFFFF" d="M86.65 0L107.07 0L107.07 21.12L128.19 0L157.07 0L107.07 50L157.07 100L128.19 100L107.07 78.88L107.07 100L86.65 100Z"></path><path fill="#FFFFFF" d="M169.07 20A20 20 0 0 1 189.07 0L189.49 0L214.07 24.58L238.65 0L239.07 0A20 20 0 0 1 259.07 20L259.07 100L238.65 100L238.65 28.88L214.07 53.46L189.49 28.88L189.49 100L169.07 100Z"></path><path fill="#FFFFFF" d="M303.5 57.52 299.07 60.57Q300.39 63.25 302.55 65.58Q304.71 67.91 307.59 69.31Q310.47 70.71 313.85 70.71Q316.33 70.71 318.62 69.9Q320.9 69.09 322.71 67.59Q324.53 66.08 325.57 63.92Q326.62 61.75 326.62 59.04Q326.62 56.35 325.68 54.38Q324.74 52.42 323.25 51Q321.75 49.58 319.97 48.64Q318.18 47.69 316.49 47.09Q313.14 45.93 311.12 44.77Q309.1 43.61 308.21 42.28Q307.31 40.96 307.31 39.36Q307.31 37.53 308.72 36.09Q310.13 34.65 313.15 34.65Q315.34 34.65 316.91 35.51Q318.48 36.36 319.62 37.72Q320.76 39.07 321.53 40.55L326.31 37.82Q325.33 35.71 323.57 33.78Q321.81 31.85 319.29 30.61Q316.76 29.36 313.35 29.36Q309.89 29.36 307.15 30.71Q304.42 32.05 302.86 34.44Q301.3 36.82 301.3 39.91Q301.3 42.69 302.37 44.61Q303.43 46.54 305.09 47.86Q306.75 49.17 308.58 50.02Q310.41 50.86 311.89 51.39Q314.3 52.24 316.27 53.21Q318.25 54.18 319.42 55.65Q320.59 57.13 320.59 59.59Q320.59 62.16 318.76 63.79Q316.93 65.42 313.93 65.42Q311.61 65.42 309.74 64.43Q307.87 63.44 306.36 61.65Q304.85 59.87 303.5 57.52Z"></path><path fill="#FFFFFF" d="M347.63 35.36H358.05V70H363.83V35.36H374.26V30H347.63Z"></path><path fill="#FFFFFF" d="M397 30V56.86Q397 59.99 398 62.55Q398.99 65.12 400.87 66.94Q402.75 68.77 405.35 69.77Q407.94 70.78 411.08 70.78Q414.22 70.78 416.81 69.77Q419.41 68.77 421.29 66.94Q423.16 65.12 424.16 62.55Q425.16 59.99 425.16 56.86V30H419.38V56.72Q419.38 60.63 417.27 63.02Q415.16 65.42 411.08 65.42Q407 65.42 404.89 63.02Q402.78 60.63 402.78 56.72V30Z"></path><path fill="#FFFFFF" d="M451.86 30V70H457.7V30ZM464.3 70Q470.27 70 474.84 67.5Q479.41 65 481.99 60.51Q484.58 56.03 484.58 50Q484.58 43.97 481.99 39.48Q479.41 35 474.84 32.5Q470.27 30 464.3 30H455.26V35.58H464.23Q467.4 35.58 470.07 36.54Q472.74 37.51 474.67 39.35Q476.6 41.2 477.66 43.88Q478.73 46.56 478.73 50Q478.73 53.44 477.66 56.12Q476.6 58.8 474.67 60.65Q472.74 62.49 470.07 63.46Q467.4 64.42 464.23 64.42H455.26V70Z"></path><path fill="#FFFFFF" d="M509.29 30V70H515.1V30Z"></path><path fill="#FFFFFF" d="M545.92 50Q545.92 45.67 547.79 42.29Q549.65 38.91 552.91 36.95Q556.17 34.99 560.33 34.99Q564.55 34.99 567.78 36.95Q571.01 38.91 572.87 42.29Q574.73 45.67 574.73 50Q574.73 54.32 572.86 57.71Q571 61.09 567.77 63.05Q564.53 65.01 560.33 65.01Q556.17 65.01 552.91 63.05Q549.65 61.09 547.79 57.71Q545.92 54.32 545.92 50ZM539.8 50Q539.8 54.4 541.33 58.19Q542.86 61.99 545.63 64.78Q548.4 67.57 552.15 69.14Q555.91 70.71 560.33 70.71Q564.79 70.71 568.52 69.14Q572.25 67.57 575.02 64.78Q577.79 61.99 579.32 58.19Q580.85 54.4 580.85 50Q580.85 45.55 579.32 41.79Q577.79 38.03 575.01 35.26Q572.23 32.48 568.5 30.92Q564.77 29.36 560.33 29.36Q555.94 29.36 552.19 30.92Q548.43 32.48 545.65 35.26Q542.88 38.03 541.34 41.79Q539.8 45.55 539.8 50Z"></path></svg><span class="shim" aria-hidden="true"></span></span></a>
+<nav aria-label="Site"><a href="#crownwise" class="wide">Crownwise</a><a href="#play">Play</a><a href="crownwise/privacy/">Privacy</a></nav>
+</div><div class="progress" aria-hidden="true"></div></header>
+<main id="main">
+<header class="studio night"><canvas class="dust" aria-hidden="true"></canvas><div class="spot" aria-hidden="true"></div><div class="wrap">
+<div class="si" role="img" aria-label="SKM Studio" style="--logo:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 580.85 100'%3E%3Cdefs%3E%3CclipPath id='cwi-gap'%3E%3Cpath d='M-300 -300H381.35L-300 381.35Z'%3E%3C/path%3E%3Cpath d='M400 400H-306.7L400 -306.7Z'%3E%3C/path%3E%3C/clipPath%3E%3C/defs%3E%3Cpath fill='%23fff' clip-path='url(%23cwi-gap)' d='M0 30.28A30.28 30.28 0 0 1 30.28 0L72.23 0A1 1 0 0 1 72.94 1.71L54.52 20.13A1 1 0 0 1 53.81 20.42L30.28 20.42A9.86 9.86 0 0 0 20.42 30.28L20.42 30.63A9.15 9.15 0 0 0 29.58 39.79L45.07 39.79A29.58 29.58 0 0 1 74.65 69.37L74.65 69.72A30.28 30.28 0 0 1 44.37 100L2.41 100A1 1 0 0 1 1.71 98.29L20.13 79.87A1 1 0 0 1 20.84 79.58L44.37 79.58A9.86 9.86 0 0 0 54.23 69.72L54.23 69.37A9.15 9.15 0 0 0 45.07 60.21L29.58 60.21A29.58 29.58 0 0 1 0 30.63Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M86.65 0L107.07 0L107.07 21.12L128.19 0L157.07 0L107.07 50L157.07 100L128.19 100L107.07 78.88L107.07 100L86.65 100Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M169.07 20A20 20 0 0 1 189.07 0L189.49 0L214.07 24.58L238.65 0L239.07 0A20 20 0 0 1 259.07 20L259.07 100L238.65 100L238.65 28.88L214.07 53.46L189.49 28.88L189.49 100L169.07 100Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M303.5 57.52 299.07 60.57Q300.39 63.25 302.55 65.58Q304.71 67.91 307.59 69.31Q310.47 70.71 313.85 70.71Q316.33 70.71 318.62 69.9Q320.9 69.09 322.71 67.59Q324.53 66.08 325.57 63.92Q326.62 61.75 326.62 59.04Q326.62 56.35 325.68 54.38Q324.74 52.42 323.25 51Q321.75 49.58 319.97 48.64Q318.18 47.69 316.49 47.09Q313.14 45.93 311.12 44.77Q309.1 43.61 308.21 42.28Q307.31 40.96 307.31 39.36Q307.31 37.53 308.72 36.09Q310.13 34.65 313.15 34.65Q315.34 34.65 316.91 35.51Q318.48 36.36 319.62 37.72Q320.76 39.07 321.53 40.55L326.31 37.82Q325.33 35.71 323.57 33.78Q321.81 31.85 319.29 30.61Q316.76 29.36 313.35 29.36Q309.89 29.36 307.15 30.71Q304.42 32.05 302.86 34.44Q301.3 36.82 301.3 39.91Q301.3 42.69 302.37 44.61Q303.43 46.54 305.09 47.86Q306.75 49.17 308.58 50.02Q310.41 50.86 311.89 51.39Q314.3 52.24 316.27 53.21Q318.25 54.18 319.42 55.65Q320.59 57.13 320.59 59.59Q320.59 62.16 318.76 63.79Q316.93 65.42 313.93 65.42Q311.61 65.42 309.74 64.43Q307.87 63.44 306.36 61.65Q304.85 59.87 303.5 57.52Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M347.63 35.36H358.05V70H363.83V35.36H374.26V30H347.63Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M397 30V56.86Q397 59.99 398 62.55Q398.99 65.12 400.87 66.94Q402.75 68.77 405.35 69.77Q407.94 70.78 411.08 70.78Q414.22 70.78 416.81 69.77Q419.41 68.77 421.29 66.94Q423.16 65.12 424.16 62.55Q425.16 59.99 425.16 56.86V30H419.38V56.72Q419.38 60.63 417.27 63.02Q415.16 65.42 411.08 65.42Q407 65.42 404.89 63.02Q402.78 60.63 402.78 56.72V30Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M451.86 30V70H457.7V30ZM464.3 70Q470.27 70 474.84 67.5Q479.41 65 481.99 60.51Q484.58 56.03 484.58 50Q484.58 43.97 481.99 39.48Q479.41 35 474.84 32.5Q470.27 30 464.3 30H455.26V35.58H464.23Q467.4 35.58 470.07 36.54Q472.74 37.51 474.67 39.35Q476.6 41.2 477.66 43.88Q478.73 46.56 478.73 50Q478.73 53.44 477.66 56.12Q476.6 58.8 474.67 60.65Q472.74 62.49 470.07 63.46Q467.4 64.42 464.23 64.42H455.26V70Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M509.29 30V70H515.1V30Z'%3E%3C/path%3E%3Cpath fill='%23fff' d='M545.92 50Q545.92 45.67 547.79 42.29Q549.65 38.91 552.91 36.95Q556.17 34.99 560.33 34.99Q564.55 34.99 567.78 36.95Q571.01 38.91 572.87 42.29Q574.73 45.67 574.73 50Q574.73 54.32 572.86 57.71Q571 61.09 567.77 63.05Q564.53 65.01 560.33 65.01Q556.17 65.01 552.91 63.05Q549.65 61.09 547.79 57.71Q545.92 54.32 545.92 50ZM539.8 50Q539.8 54.4 541.33 58.19Q542.86 61.99 545.63 64.78Q548.4 67.57 552.15 69.14Q555.91 70.71 560.33 70.71Q564.79 70.71 568.52 69.14Q572.25 67.57 575.02 64.78Q577.79 61.99 579.32 58.19Q580.85 54.4 580.85 50Q580.85 45.55 579.32 41.79Q577.79 38.03 575.01 35.26Q572.23 32.48 568.5 30.92Q564.77 29.36 560.33 29.36Q555.94 29.36 552.19 30.92Q548.43 32.48 545.65 35.26Q542.88 38.03 541.34 41.79Q539.8 45.55 539.8 50Z'%3E%3C/path%3E%3C/svg%3E&quot;)"><svg class="cwi-svg cwi-anim" viewBox="0 0 580.85 100" aria-hidden="true" focusable="false"><defs><clipPath id="cwi-top"><path d="M-300 -300H381.35L-300 381.35Z"></path></clipPath><clipPath id="cwi-bot"><path d="M400 400H-306.7L400 -306.7Z"></path></clipPath><clipPath id="cwi-s"><path d="M0 30.28A30.28 30.28 0 0 1 30.28 0L72.23 0A1 1 0 0 1 72.94 1.71L54.52 20.13A1 1 0 0 1 53.81 20.42L30.28 20.42A9.86 9.86 0 0 0 20.42 30.28L20.42 30.63A9.15 9.15 0 0 0 29.58 39.79L45.07 39.79A29.58 29.58 0 0 1 74.65 69.37L74.65 69.72A30.28 30.28 0 0 1 44.37 100L2.41 100A1 1 0 0 1 1.71 98.29L20.13 79.87A1 1 0 0 1 20.84 79.58L44.37 79.58A9.86 9.86 0 0 0 54.23 69.72L54.23 69.37A9.15 9.15 0 0 0 45.07 60.21L29.58 60.21A29.58 29.58 0 0 1 0 30.63Z"></path></clipPath><clipPath id="cwi-wipe"><path class="cwi-wipe" d="M381.35 -300H400V400H-318.65Z"></path></clipPath><clipPath id="cwi-show"><rect x="76.15" y="-40" width="2000" height="180"></rect></clipPath><clipPath id="cwi-write"><path class="cwi-write" d="M-2000 -300L404.15 -300L-295.85 400L-2000 400Z"></path></clipPath><clipPath id="cwi-letters"><path d="M86.65 0L107.07 0L107.07 21.12L128.19 0L157.07 0L107.07 50L157.07 100L128.19 100L107.07 78.88L107.07 100L86.65 100Z"></path><path d="M169.07 20A20 20 0 0 1 189.07 0L189.49 0L214.07 24.58L238.65 0L239.07 0A20 20 0 0 1 259.07 20L259.07 100L238.65 100L238.65 28.88L214.07 53.46L189.49 28.88L189.49 100L169.07 100Z"></path><path d="M303.5 57.52 299.07 60.57Q300.39 63.25 302.55 65.58Q304.71 67.91 307.59 69.31Q310.47 70.71 313.85 70.71Q316.33 70.71 318.62 69.9Q320.9 69.09 322.71 67.59Q324.53 66.08 325.57 63.92Q326.62 61.75 326.62 59.04Q326.62 56.35 325.68 54.38Q324.74 52.42 323.25 51Q321.75 49.58 319.97 48.64Q318.18 47.69 316.49 47.09Q313.14 45.93 311.12 44.77Q309.1 43.61 308.21 42.28Q307.31 40.96 307.31 39.36Q307.31 37.53 308.72 36.09Q310.13 34.65 313.15 34.65Q315.34 34.65 316.91 35.51Q318.48 36.36 319.62 37.72Q320.76 39.07 321.53 40.55L326.31 37.82Q325.33 35.71 323.57 33.78Q321.81 31.85 319.29 30.61Q316.76 29.36 313.35 29.36Q309.89 29.36 307.15 30.71Q304.42 32.05 302.86 34.44Q301.3 36.82 301.3 39.91Q301.3 42.69 302.37 44.61Q303.43 46.54 305.09 47.86Q306.75 49.17 308.58 50.02Q310.41 50.86 311.89 51.39Q314.3 52.24 316.27 53.21Q318.25 54.18 319.42 55.65Q320.59 57.13 320.59 59.59Q320.59 62.16 318.76 63.79Q316.93 65.42 313.93 65.42Q311.61 65.42 309.74 64.43Q307.87 63.44 306.36 61.65Q304.85 59.87 303.5 57.52Z"></path><path d="M347.63 35.36H358.05V70H363.83V35.36H374.26V30H347.63Z"></path><path d="M397 30V56.86Q397 59.99 398 62.55Q398.99 65.12 400.87 66.94Q402.75 68.77 405.35 69.77Q407.94 70.78 411.08 70.78Q414.22 70.78 416.81 69.77Q419.41 68.77 421.29 66.94Q423.16 65.12 424.16 62.55Q425.16 59.99 425.16 56.86V30H419.38V56.72Q419.38 60.63 417.27 63.02Q415.16 65.42 411.08 65.42Q407 65.42 404.89 63.02Q402.78 60.63 402.78 56.72V30Z"></path><path d="M451.86 30V70H457.7V30ZM464.3 70Q470.27 70 474.84 67.5Q479.41 65 481.99 60.51Q484.58 56.03 484.58 50Q484.58 43.97 481.99 39.48Q479.41 35 474.84 32.5Q470.27 30 464.3 30H455.26V35.58H464.23Q467.4 35.58 470.07 36.54Q472.74 37.51 474.67 39.35Q476.6 41.2 477.66 43.88Q478.73 46.56 478.73 50Q478.73 53.44 477.66 56.12Q476.6 58.8 474.67 60.65Q472.74 62.49 470.07 63.46Q467.4 64.42 464.23 64.42H455.26V70Z"></path><path d="M509.29 30V70H515.1V30Z"></path><path d="M545.92 50Q545.92 45.67 547.79 42.29Q549.65 38.91 552.91 36.95Q556.17 34.99 560.33 34.99Q564.55 34.99 567.78 36.95Q571.01 38.91 572.87 42.29Q574.73 45.67 574.73 50Q574.73 54.32 572.86 57.71Q571 61.09 567.77 63.05Q564.53 65.01 560.33 65.01Q556.17 65.01 552.91 63.05Q549.65 61.09 547.79 57.71Q545.92 54.32 545.92 50ZM539.8 50Q539.8 54.4 541.33 58.19Q542.86 61.99 545.63 64.78Q548.4 67.57 552.15 69.14Q555.91 70.71 560.33 70.71Q564.79 70.71 568.52 69.14Q572.25 67.57 575.02 64.78Q577.79 61.99 579.32 58.19Q580.85 54.4 580.85 50Q580.85 45.55 579.32 41.79Q577.79 38.03 575.01 35.26Q572.23 32.48 568.5 30.92Q564.77 29.36 560.33 29.36Q555.94 29.36 552.19 30.92Q548.43 32.48 545.65 35.26Q542.88 38.03 541.34 41.79Q539.8 45.55 539.8 50Z"></path></clipPath></defs><g class="cwi-c-show"><g class="cwi-word"><g class="cwi-c-write"><path class="cwi-white" d="M86.65 0L107.07 0L107.07 21.12L128.19 0L157.07 0L107.07 50L157.07 100L128.19 100L107.07 78.88L107.07 100L86.65 100Z"></path><path class="cwi-white" d="M169.07 20A20 20 0 0 1 189.07 0L189.49 0L214.07 24.58L238.65 0L239.07 0A20 20 0 0 1 259.07 20L259.07 100L238.65 100L238.65 28.88L214.07 53.46L189.49 28.88L189.49 100L169.07 100Z"></path><path class="cwi-white" d="M303.5 57.52 299.07 60.57Q300.39 63.25 302.55 65.58Q304.71 67.91 307.59 69.31Q310.47 70.71 313.85 70.71Q316.33 70.71 318.62 69.9Q320.9 69.09 322.71 67.59Q324.53 66.08 325.57 63.92Q326.62 61.75 326.62 59.04Q326.62 56.35 325.68 54.38Q324.74 52.42 323.25 51Q321.75 49.58 319.97 48.64Q318.18 47.69 316.49 47.09Q313.14 45.93 311.12 44.77Q309.1 43.61 308.21 42.28Q307.31 40.96 307.31 39.36Q307.31 37.53 308.72 36.09Q310.13 34.65 313.15 34.65Q315.34 34.65 316.91 35.51Q318.48 36.36 319.62 37.72Q320.76 39.07 321.53 40.55L326.31 37.82Q325.33 35.71 323.57 33.78Q321.81 31.85 319.29 30.61Q316.76 29.36 313.35 29.36Q309.89 29.36 307.15 30.71Q304.42 32.05 302.86 34.44Q301.3 36.82 301.3 39.91Q301.3 42.69 302.37 44.61Q303.43 46.54 305.09 47.86Q306.75 49.17 308.58 50.02Q310.41 50.86 311.89 51.39Q314.3 52.24 316.27 53.21Q318.25 54.18 319.42 55.65Q320.59 57.13 320.59 59.59Q320.59 62.16 318.76 63.79Q316.93 65.42 313.93 65.42Q311.61 65.42 309.74 64.43Q307.87 63.44 306.36 61.65Q304.85 59.87 303.5 57.52Z"></path><path class="cwi-white" d="M347.63 35.36H358.05V70H363.83V35.36H374.26V30H347.63Z"></path><path class="cwi-white" d="M397 30V56.86Q397 59.99 398 62.55Q398.99 65.12 400.87 66.94Q402.75 68.77 405.35 69.77Q407.94 70.78 411.08 70.78Q414.22 70.78 416.81 69.77Q419.41 68.77 421.29 66.94Q423.16 65.12 424.16 62.55Q425.16 59.99 425.16 56.86V30H419.38V56.72Q419.38 60.63 417.27 63.02Q415.16 65.42 411.08 65.42Q407 65.42 404.89 63.02Q402.78 60.63 402.78 56.72V30Z"></path><path class="cwi-white" d="M451.86 30V70H457.7V30ZM464.3 70Q470.27 70 474.84 67.5Q479.41 65 481.99 60.51Q484.58 56.03 484.58 50Q484.58 43.97 481.99 39.48Q479.41 35 474.84 32.5Q470.27 30 464.3 30H455.26V35.58H464.23Q467.4 35.58 470.07 36.54Q472.74 37.51 474.67 39.35Q476.6 41.2 477.66 43.88Q478.73 46.56 478.73 50Q478.73 53.44 477.66 56.12Q476.6 58.8 474.67 60.65Q472.74 62.49 470.07 63.46Q467.4 64.42 464.23 64.42H455.26V70Z"></path><path class="cwi-white" d="M509.29 30V70H515.1V30Z"></path><path class="cwi-white" d="M545.92 50Q545.92 45.67 547.79 42.29Q549.65 38.91 552.91 36.95Q556.17 34.99 560.33 34.99Q564.55 34.99 567.78 36.95Q571.01 38.91 572.87 42.29Q574.73 45.67 574.73 50Q574.73 54.32 572.86 57.71Q571 61.09 567.77 63.05Q564.53 65.01 560.33 65.01Q556.17 65.01 552.91 63.05Q549.65 61.09 547.79 57.71Q545.92 54.32 545.92 50ZM539.8 50Q539.8 54.4 541.33 58.19Q542.86 61.99 545.63 64.78Q548.4 67.57 552.15 69.14Q555.91 70.71 560.33 70.71Q564.79 70.71 568.52 69.14Q572.25 67.57 575.02 64.78Q577.79 61.99 579.32 58.19Q580.85 54.4 580.85 50Q580.85 45.55 579.32 41.79Q577.79 38.03 575.01 35.26Q572.23 32.48 568.5 30.92Q564.77 29.36 560.33 29.36Q555.94 29.36 552.19 30.92Q548.43 32.48 545.65 35.26Q542.88 38.03 541.34 41.79Q539.8 45.55 539.8 50Z"></path></g><g class="cwi-c-letters"><path class="cwi-wfront" d="M404.15 -300L394.15 -300L-305.85 400L-295.85 400Z"></path></g></g></g><g class="cwi-travel"><g class="cwi-bot"><path class="cwi-gold cwi-c-bot" d="M0 30.28A30.28 30.28 0 0 1 30.28 0L72.23 0A1 1 0 0 1 72.94 1.71L54.52 20.13A1 1 0 0 1 53.81 20.42L30.28 20.42A9.86 9.86 0 0 0 20.42 30.28L20.42 30.63A9.15 9.15 0 0 0 29.58 39.79L45.07 39.79A29.58 29.58 0 0 1 74.65 69.37L74.65 69.72A30.28 30.28 0 0 1 44.37 100L2.41 100A1 1 0 0 1 1.71 98.29L20.13 79.87A1 1 0 0 1 20.84 79.58L44.37 79.58A9.86 9.86 0 0 0 54.23 69.72L54.23 69.37A9.15 9.15 0 0 0 45.07 60.21L29.58 60.21A29.58 29.58 0 0 1 0 30.63Z"></path></g><g class="cwi-top"><g class="cwi-c-top"><path class="cwi-white" d="M0 30.28A30.28 30.28 0 0 1 30.28 0L72.23 0A1 1 0 0 1 72.94 1.71L54.52 20.13A1 1 0 0 1 53.81 20.42L30.28 20.42A9.86 9.86 0 0 0 20.42 30.28L20.42 30.63A9.15 9.15 0 0 0 29.58 39.79L45.07 39.79A29.58 29.58 0 0 1 74.65 69.37L74.65 69.72A30.28 30.28 0 0 1 44.37 100L2.41 100A1 1 0 0 1 1.71 98.29L20.13 79.87A1 1 0 0 1 20.84 79.58L44.37 79.58A9.86 9.86 0 0 0 54.23 69.72L54.23 69.37A9.15 9.15 0 0 0 45.07 60.21L29.58 60.21A29.58 29.58 0 0 1 0 30.63Z"></path><g class="cwi-c-s"><g class="cwi-c-wipe"><rect class="cwi-gold" x="-50" y="-50" width="200" height="200"></rect></g><path class="cwi-front" d="M381.35 -300L388.35 -300L-311.65 400L-318.65 400Z"></path></g></g></g><g class="cwi-glintg"><path class="cwi-glint" pathLength="1" d="M37.32 50L27.42 59.9"></path><path class="cwi-glint" pathLength="1" d="M37.32 50L47.22 40.1"></path></g></g></svg><svg class="cwi-svg cwi-still" viewBox="0 0 580.85 100" aria-hidden="true" focusable="false"><defs><clipPath id="cwi-gap"><path d="M-300 -300H381.35L-300 381.35Z"></path><path d="M400 400H-306.7L400 -306.7Z"></path></clipPath></defs><path class="cwi-gold cwi-c-gap" d="M0 30.28A30.28 30.28 0 0 1 30.28 0L72.23 0A1 1 0 0 1 72.94 1.71L54.52 20.13A1 1 0 0 1 53.81 20.42L30.28 20.42A9.86 9.86 0 0 0 20.42 30.28L20.42 30.63A9.15 9.15 0 0 0 29.58 39.79L45.07 39.79A29.58 29.58 0 0 1 74.65 69.37L74.65 69.72A30.28 30.28 0 0 1 44.37 100L2.41 100A1 1 0 0 1 1.71 98.29L20.13 79.87A1 1 0 0 1 20.84 79.58L44.37 79.58A9.86 9.86 0 0 0 54.23 69.72L54.23 69.37A9.15 9.15 0 0 0 45.07 60.21L29.58 60.21A29.58 29.58 0 0 1 0 30.63Z"></path><path class="cwi-white" d="M86.65 0L107.07 0L107.07 21.12L128.19 0L157.07 0L107.07 50L157.07 100L128.19 100L107.07 78.88L107.07 100L86.65 100Z"></path><path class="cwi-white" d="M169.07 20A20 20 0 0 1 189.07 0L189.49 0L214.07 24.58L238.65 0L239.07 0A20 20 0 0 1 259.07 20L259.07 100L238.65 100L238.65 28.88L214.07 53.46L189.49 28.88L189.49 100L169.07 100Z"></path><path class="cwi-white" d="M303.5 57.52 299.07 60.57Q300.39 63.25 302.55 65.58Q304.71 67.91 307.59 69.31Q310.47 70.71 313.85 70.71Q316.33 70.71 318.62 69.9Q320.9 69.09 322.71 67.59Q324.53 66.08 325.57 63.92Q326.62 61.75 326.62 59.04Q326.62 56.35 325.68 54.38Q324.74 52.42 323.25 51Q321.75 49.58 319.97 48.64Q318.18 47.69 316.49 47.09Q313.14 45.93 311.12 44.77Q309.1 43.61 308.21 42.28Q307.31 40.96 307.31 39.36Q307.31 37.53 308.72 36.09Q310.13 34.65 313.15 34.65Q315.34 34.65 316.91 35.51Q318.48 36.36 319.62 37.72Q320.76 39.07 321.53 40.55L326.31 37.82Q325.33 35.71 323.57 33.78Q321.81 31.85 319.29 30.61Q316.76 29.36 313.35 29.36Q309.89 29.36 307.15 30.71Q304.42 32.05 302.86 34.44Q301.3 36.82 301.3 39.91Q301.3 42.69 302.37 44.61Q303.43 46.54 305.09 47.86Q306.75 49.17 308.58 50.02Q310.41 50.86 311.89 51.39Q314.3 52.24 316.27 53.21Q318.25 54.18 319.42 55.65Q320.59 57.13 320.59 59.59Q320.59 62.16 318.76 63.79Q316.93 65.42 313.93 65.42Q311.61 65.42 309.74 64.43Q307.87 63.44 306.36 61.65Q304.85 59.87 303.5 57.52Z"></path><path class="cwi-white" d="M347.63 35.36H358.05V70H363.83V35.36H374.26V30H347.63Z"></path><path class="cwi-white" d="M397 30V56.86Q397 59.99 398 62.55Q398.99 65.12 400.87 66.94Q402.75 68.77 405.35 69.77Q407.94 70.78 411.08 70.78Q414.22 70.78 416.81 69.77Q419.41 68.77 421.29 66.94Q423.16 65.12 424.16 62.55Q425.16 59.99 425.16 56.86V30H419.38V56.72Q419.38 60.63 417.27 63.02Q415.16 65.42 411.08 65.42Q407 65.42 404.89 63.02Q402.78 60.63 402.78 56.72V30Z"></path><path class="cwi-white" d="M451.86 30V70H457.7V30ZM464.3 70Q470.27 70 474.84 67.5Q479.41 65 481.99 60.51Q484.58 56.03 484.58 50Q484.58 43.97 481.99 39.48Q479.41 35 474.84 32.5Q470.27 30 464.3 30H455.26V35.58H464.23Q467.4 35.58 470.07 36.54Q472.74 37.51 474.67 39.35Q476.6 41.2 477.66 43.88Q478.73 46.56 478.73 50Q478.73 53.44 477.66 56.12Q476.6 58.8 474.67 60.65Q472.74 62.49 470.07 63.46Q467.4 64.42 464.23 64.42H455.26V70Z"></path><path class="cwi-white" d="M509.29 30V70H515.1V30Z"></path><path class="cwi-white" d="M545.92 50Q545.92 45.67 547.79 42.29Q549.65 38.91 552.91 36.95Q556.17 34.99 560.33 34.99Q564.55 34.99 567.78 36.95Q571.01 38.91 572.87 42.29Q574.73 45.67 574.73 50Q574.73 54.32 572.86 57.71Q571 61.09 567.77 63.05Q564.53 65.01 560.33 65.01Q556.17 65.01 552.91 63.05Q549.65 61.09 547.79 57.71Q545.92 54.32 545.92 50ZM539.8 50Q539.8 54.4 541.33 58.19Q542.86 61.99 545.63 64.78Q548.4 67.57 552.15 69.14Q555.91 70.71 560.33 70.71Q564.79 70.71 568.52 69.14Q572.25 67.57 575.02 64.78Q577.79 61.99 579.32 58.19Q580.85 54.4 580.85 50Q580.85 45.55 579.32 41.79Q577.79 38.03 575.01 35.26Q572.23 32.48 568.5 30.92Q564.77 29.36 560.33 29.36Q555.94 29.36 552.19 30.92Q548.43 32.48 545.65 35.26Q542.88 38.03 541.34 41.79Q539.8 45.55 539.8 50Z"></path></svg><span class="shim" aria-hidden="true"></span></div>
+<h1>An independent game studio in India.</h1>
+</div></header>
+<div class="sheet">
+<section class="intro" id="crownwise" aria-labelledby="crownwise-h"><div class="wrap">
+<div class="intro-copy">
+<div class="title-lockup"><img data-vt="cw-icon" src="assets/img/icon-crownwise-192.png" width="72" height="72" alt=""><h2 id="crownwise-h">Crownwise</h2></div>
+<p class="lead">A new crown puzzle every day, the same for everyone. Keep your streak going.</p>
+<p>Crownwise is a calm, clever logic puzzle. Every puzzle has exactly one answer, and you can always reason your way to it.</p>
+<div class="launch night" id="launch">
+<div class="lh"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#crown" style="--cf:url(#gold)"/></svg><p><b>Coming to Google Play</b><span>on 1 January 2027, for Android phones</span></p></div>
+<div class="count" aria-hidden="true"><div class="u"><span class="n" data-u="d"></span><span class="l">days</span></div><div class="u"><span class="n" data-u="h"></span><span class="l">hours</span></div><div class="u"><span class="n" data-u="m"></span><span class="l">minutes</span></div><div class="u"><span class="n" data-u="s"></span><span class="l">seconds</span></div></div>
+<div class="out"><p class="today" style="margin:0 0 12px;color:var(--on-night-2)"></p><a class="btn gold" href="https://play.google.com/store/apps/details?id=com.skmgamestudio.crownwise" rel="noopener" target="_blank">Get Crownwise on Google Play</a></div>
+</div>
+<div class="acts"><a class="btn ink" href="#play"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#crown" style="--cf:currentColor"/></svg>Play a puzzle</a><a class="tlink" href="crownwise/privacy/">Crownwise Privacy Policy</a></div>
+</div>
+<div class="phones" role="img" aria-label="Crownwise on two phones on launch day: Home with Daily No. 1, and Daily No. 1 with its first four crowns.">
+<div class="ph back"><div class="device"><i class="edge" style="--k:7"></i><i class="edge" style="--k:6"></i><i class="edge" style="--k:5"></i><i class="edge" style="--k:4"></i><i class="edge" style="--k:3"></i><i class="edge" style="--k:2"></i><i class="edge" style="--k:1"></i><i class="btns"></i><div class="scr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/launch-home-dark.webp"><img src="assets/img/game/launch-home-light.webp" width="1081" height="2376" alt="" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div><i class="floor"></i></div>
+<div class="ph front"><div class="device"><i class="edge" style="--k:7"></i><i class="edge" style="--k:6"></i><i class="edge" style="--k:5"></i><i class="edge" style="--k:4"></i><i class="edge" style="--k:3"></i><i class="edge" style="--k:2"></i><i class="edge" style="--k:1"></i><i class="btns"></i><div class="scr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/launch-board-dark.webp"><img src="assets/img/game/launch-board-light.webp" width="1081" height="2376" alt="" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div><i class="floor"></i></div>
+</div>
+</div></section>
+<section class="play" id="play" aria-labelledby="play-h"><div class="wrap">
+<div class="panel night"><div class="spot" aria-hidden="true"></div>
+<div class="pcopy">
+<h2 id="play-h">Play a puzzle</h2>
+<p>Place one crown in every row, every column and every colour region. Crowns can’t touch each other, not even at the corners.</p>
+<p class="how"><span class="t-tap">Tap</span><span class="t-click">Click</span> a square <span class="nw">once for <span class="k x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg></span><span class="sr">✕</span>,</span> <span class="nw">twice for <span class="k c"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#crown"/></svg></span><span class="sr">a crown</span>.</span></p>
+<p class="drag">A crown crosses out every square it rules out. Drag across squares to mark several at once.</p>
+</div>
+<div class="pz" data-sfx="assets/js/sfx.js">
+<div class="pz-head"><div class="sizes" role="group" aria-label="Puzzle"><button type="button" aria-pressed="true"><b>5×5</b><small>Easy</small><svg class="ok" viewBox="0 0 100 100" aria-hidden="true"><use href="#crown" style="--cf:url(#gold)"/></svg><span class="sr">, solved</span></button><button type="button" aria-pressed="false"><b>6×6</b><small>Easy</small><svg class="ok" viewBox="0 0 100 100" aria-hidden="true"><use href="#crown" style="--cf:url(#gold)"/></svg><span class="sr">, solved</span></button><button type="button" aria-pressed="false"><b>7×7</b><small>Medium</small><svg class="ok" viewBox="0 0 100 100" aria-hidden="true"><use href="#crown" style="--cf:url(#gold)"/></svg><span class="sr">, solved</span></button></div>
+<div class="clock"><span class="pill"><svg aria-hidden="true"><use href="#ic-clock"/></svg><span class="pz-time">0:00</span></span><small class="pz-target"></small></div></div>
+<div class="pz-stage"><svg class="pz-board" tabindex="0" role="application" aria-roledescription="puzzle board"></svg><canvas class="pz-confetti" aria-hidden="true"></canvas></div>
+<div class="pz-foot">
+<p class="pz-status"></p>
+<div class="pz-tools">
+<button type="button" data-act="undo" disabled><svg aria-hidden="true"><use href="#ic-undo"/></svg><span>Undo</span></button>
+<button type="button" data-act="clear" disabled><svg aria-hidden="true"><use href="#ic-clear"/></svg><span>Clear</span></button>
+<button type="button" data-act="sound"><svg class="off" aria-hidden="true"><use href="#ic-sound-off"/></svg><svg class="on" aria-hidden="true"><use href="#ic-sound-on"/></svg><span class="lbl">Sound off</span></button>
+</div>
+<div class="pz-done" hidden><h3>Solved</h3><p class="when"></p><div class="row"><button type="button" class="btn gold next">Next puzzle</button></div></div>
+</div>
+<p class="sr pz-live" aria-live="polite"></p>
+<noscript><p>Turn on JavaScript to play.</p></noscript>
+</div>
+<script type="application/json" id="pz-data">[{"n":5,"tier":"easy","reg":[0,1,1,1,2,0,0,1,1,2,0,3,4,1,2,3,3,3,2,2,3,3,3,3,2],"colors":[4,2,1,0,6],"target":60},{"n":6,"tier":"easy","reg":[0,0,1,2,2,2,0,0,1,2,2,2,0,0,3,3,2,2,0,0,3,3,2,2,0,0,0,3,4,2,0,5,5,5,2,2],"colors":[0,6,2,7,9,4],"target":80},{"n":7,"tier":"medium","reg":[0,1,1,2,2,3,4,0,1,1,2,2,3,4,0,0,2,2,2,4,4,5,0,2,6,2,2,2,5,0,2,6,6,2,2,5,0,0,6,6,6,2,0,0,0,6,6,6,6],"colors":[4,6,0,1,5,7,3],"target":190}]</script>
+</div>
+</div></section>
+<section class="story" id="inside" aria-labelledby="story-h"><div class="wrap">
+<div class="story-head"><h2 id="story-h">Inside Crownwise</h2></div>
+<div class="grid">
+<div><ol class="chapters"><li class="ch" style="--tint:var(--c2)"><div class="tint" aria-hidden="true"><div class="device"><i class="btns"></i><div class="scr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/home-dark.webp"><img src="assets/img/game/home-light.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div></div><div class="tx"><h3>The same Daily for everyone</h3><p>Everyone plays the same Daily, and each one has its own number. Easy on Monday, Expert on Saturday, and the Sunday Final to end the week.</p></div><p class="sr">Crownwise on Thursday 14 January 2027: this week’s progress and Daily No. 14, ready to play.</p></li><li class="ch" style="--tint:var(--c4)"><div class="tint" aria-hidden="true"><div class="device"><i class="btns"></i><div class="scr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/win-dark.webp"><img src="assets/img/game/win-light.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div></div><div class="tx"><h3>Go for Majestic</h3><p>The perfect solve: no hints, under the target time and a new personal best.</p></div><p class="sr">The result card for Daily No. 14, solved in 3:50 with no hints: Majestic, and 69 XP.</p></li><li class="ch" style="--tint:var(--c1)"><div class="tint" aria-hidden="true"><div class="device"><i class="btns"></i><div class="scr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/risk-dark.webp"><img src="assets/img/game/risk-light.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div></div><div class="tx"><h3>Keep your streak</h3><p>Solve the Daily every day to grow your streak. Missed a day? A Streak Shield keeps it going.</p></div><p class="sr">A card offering a Weekly Shield or a Bonus Shield to keep a 17-day streak after a missed day.</p></li><li class="ch" style="--tint:var(--c0)"><div class="tint" aria-hidden="true"><div class="device"><i class="btns"></i><div class="scr"><picture><img src="assets/img/game/final-dark.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div></div><div class="tx"><h3>Three puzzles, one clock</h3><p>Every Sunday is the Sunday Final: 6×6, 7×7 and 8×8 in a row.</p></div><p class="sr">The Sunday Final complete in 5:26, with a gold trophy and the time for each of the three rounds.</p></li><li class="ch" style="--tint:var(--c5)"><div class="tint" aria-hidden="true"><div class="device"><i class="btns"></i><div class="scr"><picture><img src="assets/img/game/treasury-dark.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div></div><div class="tx"><h3>Build your own crown</h3><p>Level up to unlock metals, jewels and toppers for the Crown Forge.</p></div><p class="sr">The Royal Treasury showing a crown the player designed in the Crown Forge, on a velvet cushion.</p></li><li class="ch" style="--tint:var(--c3)"><div class="tint" aria-hidden="true"><div class="device"><i class="btns"></i><div class="scr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/master-dark.webp"><img src="assets/img/game/master-light.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div></div><div class="tx"><h3>Practise as much as you like</h3><p>Five difficulties, from Easy 5×5 to Master 10×10.</p></div><p class="sr">A Master 10×10 practice puzzle in progress, with five of ten crowns placed.</p></li><li class="ch" style="--tint:var(--c7)"><div class="tint" aria-hidden="true"><div class="device"><i class="btns"></i><div class="scr"><picture><img src="assets/img/game/patterns-dark.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div></div><div class="tx"><h3>Made to suit you</h3><p>Light and dark themes, and colour-blind patterns on every colour region.</p></div><p class="sr">The Daily in the dark theme, with colour-blind patterns on every colour region.</p></li></ol><div class="dots m" aria-label="Chapters"><button type="button" aria-label="The same Daily for everyone" aria-current="true"></button><button type="button" aria-label="Go for Majestic"></button><button type="button" aria-label="Keep your streak"></button><button type="button" aria-label="Three puzzles, one clock"></button><button type="button" aria-label="Build your own crown"></button><button type="button" aria-label="Practise as much as you like"></button><button type="button" aria-label="Made to suit you"></button></div></div>
+<div class="stage" aria-hidden="true"><div class="halo"></div><div class="device"><i class="btns"></i><div class="scr"><picture class="shot on"><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/home-dark.webp"><img src="assets/img/game/home-light.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><picture class="shot"><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/win-dark.webp"><img src="assets/img/game/win-light.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><picture class="shot"><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/risk-dark.webp"><img src="assets/img/game/risk-light.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><picture class="shot"><img src="assets/img/game/final-dark.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><picture class="shot"><img src="assets/img/game/treasury-dark.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><picture class="shot"><source media="(prefers-color-scheme: dark)" srcset="assets/img/game/master-dark.webp"><img src="assets/img/game/master-light.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><picture class="shot"><img src="assets/img/game/patterns-dark.webp" width="720" height="1583" alt="" loading="lazy" decoding="async"></picture><i class="glare"></i></div><i class="cam"></i></div><div class="dots"><button type="button" aria-label="The same Daily for everyone" aria-current="true"></button><button type="button" aria-label="Go for Majestic"></button><button type="button" aria-label="Keep your streak"></button><button type="button" aria-label="Three puzzles, one clock"></button><button type="button" aria-label="Build your own crown"></button><button type="button" aria-label="Practise as much as you like"></button><button type="button" aria-label="Made to suit you"></button></div></div>
+</div>
+</div></section>
+</div>
+</main>
+<footer class="foot night" id="contact"><div class="wrap">
+<div><svg class="mark" viewBox="0 0 580.85 100" aria-hidden="true" focusable="false"><defs><clipPath id="ft-gap"><path d="M-300 -300H381.35L-300 381.35Z"></path><path d="M400 400H-306.7L400 -306.7Z"></path></clipPath></defs><path fill="#F2B544" clip-path="url(#ft-gap)" d="M0 30.28A30.28 30.28 0 0 1 30.28 0L72.23 0A1 1 0 0 1 72.94 1.71L54.52 20.13A1 1 0 0 1 53.81 20.42L30.28 20.42A9.86 9.86 0 0 0 20.42 30.28L20.42 30.63A9.15 9.15 0 0 0 29.58 39.79L45.07 39.79A29.58 29.58 0 0 1 74.65 69.37L74.65 69.72A30.28 30.28 0 0 1 44.37 100L2.41 100A1 1 0 0 1 1.71 98.29L20.13 79.87A1 1 0 0 1 20.84 79.58L44.37 79.58A9.86 9.86 0 0 0 54.23 69.72L54.23 69.37A9.15 9.15 0 0 0 45.07 60.21L29.58 60.21A29.58 29.58 0 0 1 0 30.63Z"></path><path fill="#FFFFFF" d="M86.65 0L107.07 0L107.07 21.12L128.19 0L157.07 0L107.07 50L157.07 100L128.19 100L107.07 78.88L107.07 100L86.65 100Z"></path><path fill="#FFFFFF" d="M169.07 20A20 20 0 0 1 189.07 0L189.49 0L214.07 24.58L238.65 0L239.07 0A20 20 0 0 1 259.07 20L259.07 100L238.65 100L238.65 28.88L214.07 53.46L189.49 28.88L189.49 100L169.07 100Z"></path><path fill="#FFFFFF" d="M303.5 57.52 299.07 60.57Q300.39 63.25 302.55 65.58Q304.71 67.91 307.59 69.31Q310.47 70.71 313.85 70.71Q316.33 70.71 318.62 69.9Q320.9 69.09 322.71 67.59Q324.53 66.08 325.57 63.92Q326.62 61.75 326.62 59.04Q326.62 56.35 325.68 54.38Q324.74 52.42 323.25 51Q321.75 49.58 319.97 48.64Q318.18 47.69 316.49 47.09Q313.14 45.93 311.12 44.77Q309.1 43.61 308.21 42.28Q307.31 40.96 307.31 39.36Q307.31 37.53 308.72 36.09Q310.13 34.65 313.15 34.65Q315.34 34.65 316.91 35.51Q318.48 36.36 319.62 37.72Q320.76 39.07 321.53 40.55L326.31 37.82Q325.33 35.71 323.57 33.78Q321.81 31.85 319.29 30.61Q316.76 29.36 313.35 29.36Q309.89 29.36 307.15 30.71Q304.42 32.05 302.86 34.44Q301.3 36.82 301.3 39.91Q301.3 42.69 302.37 44.61Q303.43 46.54 305.09 47.86Q306.75 49.17 308.58 50.02Q310.41 50.86 311.89 51.39Q314.3 52.24 316.27 53.21Q318.25 54.18 319.42 55.65Q320.59 57.13 320.59 59.59Q320.59 62.16 318.76 63.79Q316.93 65.42 313.93 65.42Q311.61 65.42 309.74 64.43Q307.87 63.44 306.36 61.65Q304.85 59.87 303.5 57.52Z"></path><path fill="#FFFFFF" d="M347.63 35.36H358.05V70H363.83V35.36H374.26V30H347.63Z"></path><path fill="#FFFFFF" d="M397 30V56.86Q397 59.99 398 62.55Q398.99 65.12 400.87 66.94Q402.75 68.77 405.35 69.77Q407.94 70.78 411.08 70.78Q414.22 70.78 416.81 69.77Q419.41 68.77 421.29 66.94Q423.16 65.12 424.16 62.55Q425.16 59.99 425.16 56.86V30H419.38V56.72Q419.38 60.63 417.27 63.02Q415.16 65.42 411.08 65.42Q407 65.42 404.89 63.02Q402.78 60.63 402.78 56.72V30Z"></path><path fill="#FFFFFF" d="M451.86 30V70H457.7V30ZM464.3 70Q470.27 70 474.84 67.5Q479.41 65 481.99 60.51Q484.58 56.03 484.58 50Q484.58 43.97 481.99 39.48Q479.41 35 474.84 32.5Q470.27 30 464.3 30H455.26V35.58H464.23Q467.4 35.58 470.07 36.54Q472.74 37.51 474.67 39.35Q476.6 41.2 477.66 43.88Q478.73 46.56 478.73 50Q478.73 53.44 477.66 56.12Q476.6 58.8 474.67 60.65Q472.74 62.49 470.07 63.46Q467.4 64.42 464.23 64.42H455.26V70Z"></path><path fill="#FFFFFF" d="M509.29 30V70H515.1V30Z"></path><path fill="#FFFFFF" d="M545.92 50Q545.92 45.67 547.79 42.29Q549.65 38.91 552.91 36.95Q556.17 34.99 560.33 34.99Q564.55 34.99 567.78 36.95Q571.01 38.91 572.87 42.29Q574.73 45.67 574.73 50Q574.73 54.32 572.86 57.71Q571 61.09 567.77 63.05Q564.53 65.01 560.33 65.01Q556.17 65.01 552.91 63.05Q549.65 61.09 547.79 57.71Q545.92 54.32 545.92 50ZM539.8 50Q539.8 54.4 541.33 58.19Q542.86 61.99 545.63 64.78Q548.4 67.57 552.15 69.14Q555.91 70.71 560.33 70.71Q564.79 70.71 568.52 69.14Q572.25 67.57 575.02 64.78Q577.79 61.99 579.32 58.19Q580.85 54.4 580.85 50Q580.85 45.55 579.32 41.79Q577.79 38.03 575.01 35.26Q572.23 32.48 568.5 30.92Q564.77 29.36 560.33 29.36Q555.94 29.36 552.19 30.92Q548.43 32.48 545.65 35.26Q542.88 38.03 541.34 41.79Q539.8 45.55 539.8 50Z"></path></svg><p>An independent game studio in India.</p></div>
+<nav aria-label="Footer"><a href="#crownwise">Crownwise</a><a href="crownwise/privacy/">Crownwise Privacy Policy</a><a href="mailto:skmgamestudio@gmail.com">skmgamestudio@gmail.com</a></nav>
+<div class="small"><span>This website uses no cookies and no trackers.</span><span>&copy; 2026 SKM Game Studio</span></div>
+</div></footer>
+</body>
+</html>
